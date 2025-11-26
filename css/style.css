@@ -13,22 +13,18 @@ html {
 ---------------------------------------------------- */
 :root {
     --primary-color: #007bff;
-    /* Biru Utama */
     --primary-dark: #0056b3;
     --accent-color: #fc3909;
     --contact-bg: #004d99;
-    /* Biru Kontak */
     --dark-color: #212529;
     --light-bg: #f8f9fa;
     --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 
-    /* Warna Tambahan untuk Card Kontak */
     --card-light-blue: #e6f7ff;
     --card-medium-blue: #EFECE3;
     --card-dark-accent: #67B2D8;
     --whatsapp-green: #41A67E;
 
-    /* Warna Tambahan untuk Produk Card */
     --product-title-color: var(--dark-color);
     --product-button-color: var(--primary-color);
 }
@@ -56,7 +52,6 @@ body {
     border-color: var(--primary-dark);
 }
 
-/* Tambahan untuk tombol WhatsApp */
 .btn-success {
     background-color: var(--whatsapp-green) !important;
     border-color: var(--whatsapp-green) !important;
@@ -81,11 +76,14 @@ body {
     font-size: 1.5rem;
 }
 
-/* Gaya untuk tautan yang sedang aktif (Navbar Link Active/Biru) */
+.nav-link {
+    font-weight: 500;
+}
+
 .nav-link.active {
     font-weight: 700;
-    color: var(--primary-color) !important;
-    border-bottom: 2px solid var(--primary-color);
+    color: #0d6efd !important;
+    border-bottom: 3px solid blue;
 }
 
 /* ----------------------------------------------------
@@ -95,7 +93,6 @@ body {
     position: relative;
     min-height: 100vh;
     width: 100%;
-    /* Menggunakan gambar voli yang lebih umum */
     background-image: url('https://i.pinimg.com/736x/67/5a/16/675a16b6c957ab6bb83184cbd6d64e6e.jpg');
     background-size: cover;
     background-position: center;
@@ -125,26 +122,15 @@ body {
     color: white;
 }
 
-/* ----------------------------------------------------
-    HERO TENTANG KAMI (FULL SCREEN)
----------------------------------------------------- */
 .hero-about {
-    /* PENTING: Mengatur tinggi minimal header menjadi 100% dari tinggi viewport */
     min-height: 100vh;
     position: relative;
     overflow: hidden;
     padding-top: 56px;
-    /* Memberi ruang agar tidak tertutup navbar sticky */
 }
 
-/* Overlay untuk kontras pada Hero About */
 .hero-about .hero-overlay {
     background: rgba(0, 0, 0, 0.5);
-}
-
-.hero-about .container {
-    z-index: 2;
-    /* Memastikan konten berada di atas overlay */
 }
 
 .text-shadow {
@@ -162,7 +148,7 @@ body {
 }
 
 /* ----------------------------------------------------
-    PRODUK CARD (Digunakan di Detail Produk)
+    PRODUK CARD
 ---------------------------------------------------- */
 .product-card {
     transition: 0.3s ease;
@@ -205,20 +191,9 @@ body {
     font-size: 1.25rem;
     font-weight: bold;
     color: var(--product-title-color);
-    /* Disesuaikan agar lebih dekat dengan harga di bawahnya */
     margin-bottom: 5px;
 }
 
-/* CSS BARU UNTUK HARGA (Harga ditarik keluar dari H4 ke P) */
-.product-price-display {
-    /* Meningkatkan ukuran font agar harga lebih menonjol */
-    font-size: 1.35rem;
-    /* Memberi jarak yang baik dari judul ke deskripsi */
-    margin-top: -5px;
-    margin-bottom: 15px;
-}
-
-/* CSS LAMA UNTUK HARGA (sekarang Dihapus/Tidak dipakai lagi, tapi tetap ada di sini jika diperlukan) */
 .product-price-card {
     font-size: 1.1rem;
     font-weight: bold;
@@ -254,13 +229,11 @@ body {
     border-color: var(--primary-dark) !important;
 }
 
-
 /* ----------------------------------------------------
-    NEW: STYLE UNTUK SECTION PRODUK UNGGULAN (index.html)
+    SECTION PRODUK UNGGULAN (index.html)
 ---------------------------------------------------- */
 .product-showcase-bg {
     background-color: var(--primary-dark);
-    /* Latar belakang gelap untuk menonjolkan produk */
 }
 
 .product-detail-card {
@@ -281,43 +254,32 @@ body {
     width: 100%;
 }
 
-
 /* ----------------------------------------------------
-    NEW: STYLE UNTUK HALAMAN HUBUNGI KAMI (kontak.html)
+    HALAMAN HUBUNGI KAMI (kontak.html)
 ---------------------------------------------------- */
-/* Styling untuk kartu kontak di Hubungi Kami */
 .contact-card {
-    /* Efek transisi untuk animasi hover */
     transition: transform 0.3s ease, box-shadow 0.3s ease;
-    /* Sudut sedikit melengkung */
     border-radius: 10px;
     background-color: white;
 }
 
-/* Efek saat mouse diarahkan ke kartu */
 .contact-card:hover {
     transform: translateY(-5px);
-    /* Bayangan lebih tebal saat hover */
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15) !important;
 }
 
-/* Styling untuk container Google Maps */
 .map-container {
-    /* Sudut membulat pada peta */
     border-radius: 10px;
     overflow: hidden;
-    /* Tinggi standar untuk iframe peta */
     height: 400px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
 .map-container iframe {
-    /* Memastikan iframe mengisi penuh container */
     width: 100%;
     height: 100%;
     border: 0;
 }
-
 
 /* ----------------------------------------------------
     ICON BOX (Tentang Kami)
@@ -328,7 +290,7 @@ body {
 }
 
 .icon-box i {
-    color: var(--primary-color, #007bff);
+    color: var(--primary-color);
     margin-bottom: 10px;
 }
 
@@ -336,19 +298,19 @@ body {
     FOOTER & LAINNYA
 ---------------------------------------------------- */
 .main-footer {
-    background-color: var(--dark-color);
-    color: #ffffff;
+    background: #0d0d0d;
     padding: 40px 0;
+    color: white;
 }
 
 .main-footer a {
-    color: #adb5bd;
+    color: #ccc;
     text-decoration: none;
     transition: color 0.3s;
 }
 
 .main-footer a:hover {
-    color: white;
+    color: #fff;
     text-decoration: underline;
 }
 
@@ -364,7 +326,6 @@ body {
 
 .modal-header .btn-close-white {
     filter: invert(1) grayscale(100%) brightness(200%);
-    /* Membuat icon close putih */
 }
 
 .modal-footer .btn-success {
@@ -376,3 +337,98 @@ body {
     background-color: #128C7E !important;
     border-color: #128C7E !important;
 }
+
+.centered-container {
+    min-height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+.action-card {
+    max-width: 500px;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* ----------------------------------------------------
+    HALAMAN PROMO & TESTIMONI
+---------------------------------------------------- */
+.promo-bg {
+    background: linear-gradient(45deg, #0d6efd, #003cbe);
+}
+
+.promo-card {
+    background: white;
+    border-left: 5px solid #0d6efd;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+ .testimonial-card {
+            background-color: #fff;
+            padding: 30px 25px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 123, 255, 0.3);
+        }
+
+        .testimonial-card i.fa-quote-left {
+            font-size: 2.5rem;
+            color: #0d6efd;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-card p {
+            font-size: 1.1rem;
+            color: #333;
+            font-style: italic;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .testimonial-card h6 {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #222;
+            margin-top: 10px;
+        }
+
+        .testimonial-avatar {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #0d6efd;
+            box-shadow: 0 0 10px rgba(13, 110, 253, 0.3);
+        }
+
+        .testimoni-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #222;
+            margin-bottom: 50px;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+/* Promo List */
+.list-group-item {
+    border: none;
+    padding-left: 0;
+    font-weight: 500;
+}
+
